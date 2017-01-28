@@ -1,3 +1,6 @@
+`at\exceptable\Exceptable`
+==========================
+
 An augmented interface for php exceptions.  `Exceptable` extends the `Throwable` interface with a severity rating, various utility methods, and a specialized (but backwards compatible) constructor.
 
 cautions on implementation:
