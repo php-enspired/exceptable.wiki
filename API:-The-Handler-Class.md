@@ -16,7 +16,7 @@ Registers this handler to invoke a callback, and then restores the previous hand
 - returns: **mixed**  
   The value returned from the callback.
 
-### `public Handler onError( callable $handler [, int $types] )`  
+#### `public Handler onError( callable $handler [, int $types] )`  
 Adds an error handler.  
 - parameters: 
   - callable **`$handler`**  
@@ -26,7 +26,7 @@ Adds an error handler.
 - returns: **at\exceptable\Handler**  
   The Handler instance.
 
-### `public Handler onException( callable $handler [, int $types] )`  
+#### `public Handler onException( callable $handler [, int $types] )`  
 Adds a handler for uncaught exceptions.  
 - parameters: 
   - callable **`$handler`**  
@@ -36,7 +36,7 @@ Adds a handler for uncaught exceptions.
 - returns: **at\exceptable\Handler**  
   The Handler instance.
 
-### `public Handler onShutdown( callable $handler [, ...$arguments] )`  
+#### `public Handler onShutdown( callable $handler [, ...$arguments] )`  
 Adds a shutdown handler.  
 _Note_, shutdown handlers should not be registered to handle fatal errors.  If the shutdown is due to a fatal error, the appropriate registered error handlers will be invoked.
 - parameters: 
@@ -47,12 +47,12 @@ _Note_, shutdown handlers should not be registered to handle fatal errors.  If t
 - returns: **at\exceptable\Handler**  
   The Handler instance.
 
-### `public Handler register( void )`  
+#### `public Handler register( void )`  
 Starts the Handler ("makes its registered handlers "active").
 - returns: **at\exceptable\Handler**  
   The Handler instance.
 
-### `public Handler throw( [int $types] )`  
+#### `public Handler throw( [int $types] )`  
 Sets error types which should be intercepted and thrown as ErrorExceptions.
 - parameters:  
   - int **`$types`**  
@@ -60,7 +60,7 @@ Sets error types which should be intercepted and thrown as ErrorExceptions.
 - returns: **at\exceptable\Handler**  
   The Handler instance.
 
-### `public Handler unregister( void )`  
+#### `public Handler unregister( void )`  
 Stops the Handler (makes its registered handlers "inactive").  
 - returns: **at\exceptable\Handler**  
   The Handler instance.
