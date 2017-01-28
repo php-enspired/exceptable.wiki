@@ -20,13 +20,13 @@ An Exceptable of medium severity, comparable to `E_WARNING` or `E_USER_WARNING`.
 An Exceptable of low severity, comparable to `E_NOTICE` or `E_USER_NOTICE`.
 
 - **DEFAULT_CODE**  
-If no code is provided to an Exceptable, it defaults to 0.
+If no code is provided to an Exceptable, it defaults to `0`.
 
 - **DEFAULT_MESSAGE**  
-If no message is provided to an Exceptable, it defaults to "" (empty string).
+If no message is provided to an Exceptable, it defaults to `""` (empty string).
 
 - **DEFAULT_SEVERITY**  
-If no severity is provided to an Exceptable, it defaults to ERROR.
+If no severity is provided to an Exceptable, it defaults to `Exceptable::ERROR`.
 
 static methods
 --------------
