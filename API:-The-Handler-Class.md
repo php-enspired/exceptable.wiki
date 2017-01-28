@@ -6,7 +6,7 @@ Manages a registry of callback functions ("handlers") for errors, uncaught excep
 instance methods
 ----------------
 
-### `public mixed during( callable $callback [, mixed ...$arguments] )`  
+#### `public mixed during( callable $callback [, mixed ...$arguments] )`  
 Registers this handler to invoke a callback, and then restores the previous handler(s).
 - parameters:  
   - callable **`$callback`**  
