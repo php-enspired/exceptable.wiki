@@ -26,7 +26,7 @@ inherited methods
 See [The Exceptable Interface](https://github.com/php-enspired/exceptable/wiki/API:-The-Exceptable-Interface) for details.
 - `array get_info( int $code )`
 - `bool has_info( int $code )`
-- `void __construct( string $message, int $code, Throwable $previous, array $context )`
+- `void __construct( string, int, Throwable, array ...$arguments )`
 - `Exceptable addContext( array $context )`
 - `array getContext( void )`
 - `Throwable getRoot( void )`
@@ -41,7 +41,7 @@ protected methods
 
 The Exception constructor uses these methods to prepare the Exceptable message, code, and severity.  If a child Exceptable class needs to change/modify this behavior, start by looking at overriding these methods.
 
-### `protected int _makeCode( [int $code] )`  
+#### `protected int _makeCode( [int $code] )`  
 Validates and/or provides a default exception code.
 - parameters:  
   - int **`$code`**  
@@ -49,7 +49,7 @@ Validates and/or provides a default exception code.
 - returns: **int**  
   A valid (known to the Exceptable class) code.
 
-### `protected string _makeMessage( [string $message], int $code )`  
+#### `protected string _makeMessage( [string $message], int $code )`  
 Validates and/or provides a default exception message.  Any context passed to the constructor will have already been added (use `getContext()` to access it) when this method is invoked.
 - parameters:  
   - string **`$message`**  
@@ -59,7 +59,7 @@ Validates and/or provides a default exception message.  Any context passed to th
 - returns: **string**  
   An exception message appropriate for the exception code.
 
-### `protected int _makeSeverity( int $code )`  
+#### `protected int _makeSeverity( int $code )`  
 Provides a default severity based on the exception code.
 - parameters:  
   - int **`$code`**  
