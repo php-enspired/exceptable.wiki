@@ -20,7 +20,7 @@ Registers this handler to invoke a callback, and then restores the previous hand
 Adds an error handler.  
 - parameters: 
   - callable **`$handler`**  
-    The handler to add.  Must be suitable for use with [`set_error_handler`](http://php.net/set_error_handler).
+    The handler to add.  Must be suitable for use with [`set_error_handler`](http://php.net/set_error_handler).  If the handler returns `true`, then handling will stop (subsequently registered handlers will not be invoked).
   - int **`$types`**  
     The error types the handler should be invoked for (a bitmask of `E_*` constants).  Defaults to "any error type."
 - returns: **at\exceptable\Handler**  
@@ -30,7 +30,7 @@ Adds an error handler.
 Adds a handler for uncaught exceptions.  
 - parameters: 
   - callable **`$handler`**  
-    The handler to add.  Must be suitable for use with [`set_exception_handler`](http://php.net/set_exception_handler).
+    The handler to add.  Must be suitable for use with [`set_exception_handler`](http://php.net/set_exception_handler).  If the handler returns `true`, then handling will stop (subsequently registered handlers will not be invoked).
   - int **`$severity`**  
     The exception severities the handler should be invoked for (a bitmask of `Exceptable` severity constants).  Defaults to "any severity."
 - returns: **at\exceptable\Handler**  
@@ -38,7 +38,7 @@ Adds a handler for uncaught exceptions.
 
 ### `public Handler onShutdown( callable $handler [, ...$arguments] )`  
 Adds a shutdown handler.  
-_Note_, shutdown handlers should not be registered to handle fatal errors.  If the shutdown is due to a fatal error, then then appropriate registered error handlers will be invoked; and should be handled there.
+_Note_, shutdown handlers should not be registered to handle fatal errors.  If the shutdown is due to a fatal error, the appropriate registered error handlers will be invoked.
 - parameters: 
   - callable **`$handler`**  
     The handler to add.  Must be suitable for use with [`register_shutdown_function`](http://php.net/register_shutdown_function).
