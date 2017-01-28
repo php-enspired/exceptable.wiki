@@ -1,6 +1,3 @@
-The Exceptable Interface
-========================
-
 An augmented interface for php exceptions.  `Exceptable` extends the `Throwable` interface with a severity rating, various utility methods, and a specialized (but backwards compatible) constructor.
 
 cautions on implementation:
@@ -57,7 +54,9 @@ instance methods
 
 ### `public __construct( ...$arguments )`  
 The exceptable constructor.  
-Constructor arguments are the same as those on the `Throwable` interface — `$message`, `$code`, and `$previous` — with an additional argument `$context` which accepts an array of values you provide (typically, details for the exception message).  Constructor arguments are all _optional_; any or all may be omitted (but their order must be preserved; e.g., `$previous` may not appear before `$message`).
+Constructor arguments are the same as those on the `Throwable` interface — `$message`, `$code`, and `$previous` — with an additional argument `$context` which accepts an array of values you provide (typically, details for the exception message).  
+
+Constructor arguments are all _optional_; any or all may be omitted (but their order must be preserved; e.g., `$previous` may not appear before `$message`).
 
 - parameters:  
   - string **`$message`**  
