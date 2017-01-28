@@ -17,7 +17,7 @@ docs
 ----
 
 - API:
-  - [The Exceptable Interface]()
+  - [The Exceptable Interface](https://github.com/php-enspired/exceptable/wiki/API:-The-Exceptable-Interface)
   - [The Exception Class]()
   - [The Handler Class]()
   - [The ExceptableException Class]()
