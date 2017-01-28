@@ -27,4 +27,4 @@ docs
 contributing or getting help
 ----------------------------
 
-I'm on Freenode at `#php-enspired`, or open an issue [on github](https://github.com/php-enspired/exceptable).  Feedback is welcomed as well.
+I'm on Freenode at `#php-enspired`, or open an issue [on github](https://github.com/php-enspired/exceptable/issues).  Feedback is welcomed as well.
