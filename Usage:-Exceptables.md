@@ -6,9 +6,9 @@ Here's a brief example Exceptable:
 ```php
 <?php
 
-use at\exceptable\Exception;
+use at\exceptable\Exception as Exceptable;
 
-class FooException extends Exception {
+class FooException extends Exceptable {
 
   // define your error code.
   const UNKNOWN_FOO = 1;
@@ -39,9 +39,9 @@ Note, our Exceptable set the proper exception message for us.  But, this message
 ```php
 <?php
 
-use at\exceptable\Exception;
+use at\exceptable\Exception as Exceptable;
 
-class FooException extends Exception {
+class FooException extends Exceptable {
 
   const UNKNOWN_FOO = 1;
 
@@ -67,14 +67,14 @@ throw new FooException(FooException::UNKNOWN_FOO, ['foo' => 'foobedobedoo']);
 
 ### handling exceptables
 
-Uncaught exceptions are great and all, but what if we want to catch them?  How do we know what to do with them?  Because your error conditions have codes, your code can read Exceptables almost as well as you can.  You can also provide a _severity_ rating (one of `Exceptable::ERROR`|`Exceptable::WARNING`|`Exceptable::NOTICE`), either at runtime or as a part of the default exception info, which your code can use as a hint as to how serious the problem is.
+Uncaught exceptions are great and all, but what if we want to catch them?  How do we know what to do with them?  Because your error conditions have codes, your program can read Exceptables almost as well as you can.  You can also provide a _severity_ rating (one of `Exceptable::ERROR`|`Exceptable::WARNING`|`Exceptable::NOTICE`), either at runtime or as a part of the default exception info, which your code can use as a hint as to how serious the problem is.
 
 ```php
 <?php
 
-use at\exceptable\Exception;
+use at\exceptable\Exception as Exceptable;
 
-class FooException extends Exception {
+class FooException extends Exceptable {
 
   const UNKNOWN_FOO = 1;
 
