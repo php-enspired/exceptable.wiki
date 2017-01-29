@@ -37,10 +37,19 @@ As mentioned above, handlers can be assigned based on error (or Exception) sever
 use at\exceptable\Handler;
 
 $handler = new Handler();
-$handler->onError(function($s, $m, $f, $l, $c) { error_log("notice: {$m}"); }, E_USER_NOTICE)
-  ->onError(function($s, $m, $f, $l, $c) { error_log("warning: {$m}"); }, E_USER_WARNING)
+$handler->onError(
+    function($s, $m, $f, $l, $c) { error_log("notice: {$m}"); },
+    E_USER_NOTICE
+  )
   ->onError(
-    function($s, $m, $f, $l, $c) { error_log("warning or notice: {$m}"); return true; },
+    function($s, $m, $f, $l, $c) { error_log("warning: {$m}"); },
+    E_USER_WARNING
+  )
+  ->onError(
+    function($s, $m, $f, $l, $c) {
+      error_log("warning or notice: {$m}");
+      return true;
+    },
     E_USER_WARNING|E_USER_NOTICE
   )
   ->register();
@@ -73,7 +82,8 @@ Handlers can throw Errors (as ErrorExceptions):
 use at\exceptable\Handler;
 
 $handler = new Handler();
-// pass a bitmask of error types that should be thrown; defaults to E_ERROR|E_WARNING
+// pass a bitmask of error types that should be thrown;
+// defaults to E_ERROR|E_WARNING
 $handler->throw(E_USER_NOTICE)
   ->register();
 
