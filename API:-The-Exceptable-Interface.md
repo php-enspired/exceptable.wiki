@@ -141,7 +141,7 @@ Gets the Exceptable severity.
 ```
 public bool isError( void )
 ```  
-Checks the Exceptable severity.
+Convenience method for checking the Exceptable severity.
 
 **returns** true if the Exceptable severity is `Exceptable::ERROR`; false otherwise.
 
@@ -151,7 +151,7 @@ Checks the Exceptable severity.
 ```
 public bool isWarning( void )
 ```  
-Checks the Exceptable severity.
+Convenience method for checking the Exceptable severity.
 
 **returns** true if the Exceptable severity is `Exceptable::WARNING`; false otherwise.
 
@@ -161,7 +161,7 @@ Checks the Exceptable severity.
 ```
 public bool isNotice( void )
 ```  
-Checks the Exceptable severity.
+Convenience method for checking the Exceptable severity.
 
 **returns** true if the Exceptable severity is `Exceptable::NOTICE`; false otherwise.
 
