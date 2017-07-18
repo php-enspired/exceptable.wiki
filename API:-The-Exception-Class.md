@@ -45,7 +45,9 @@ See [The Exceptable Interface](https://github.com/php-enspired/exceptable/wiki/A
 protected methods
 -----------------
 
-The Exception constructor uses these methods to prepare the Exceptable message, code, and severity.  If your Exceptable needs to change/modify this behavior, start by looking at overriding these methods.
+The Exception constructor uses these methods to prepare the Exceptable message, code, and severity.  If your Exceptable needs to change/modify this behavior,[*](#) start by looking at overriding these methods.
+
+> [*](#) _it probably doesn't._
 
 ### Exception::_makeCode()
 ```
@@ -79,7 +81,7 @@ parameters:
 
 ---
 
-### 
+### Exception::_makeSeverity()
 ```
 protected int _makeSeverity( int $code )
 ```  
