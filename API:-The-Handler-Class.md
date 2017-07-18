@@ -21,6 +21,8 @@ parameters:
 
 **returns** the value returned from the callback.
 
+---
+
 ### Handler::onError()
 ```
 public Handler onError( callable $handler [, int $types] )
@@ -36,6 +38,8 @@ parameters:
 
 **returns** the Handler instance.
 
+---
+
 ### Handler::onException()
 ```
 public Handler onException( callable $handler [, int $types] )
@@ -50,6 +54,8 @@ parameters:
   The exception severities the handler should be invoked for (a bitmask of `Exceptable` severity constants).  Defaults to "any severity."
 
 **returns** the Handler instance.
+
+---
 
 ### Handler::onShutdown()
 ```
@@ -68,6 +74,8 @@ parameters:
 
 **returns** the Handler instance.
 
+---
+
 ### Handler::register()
 ```
 public Handler register( void )
@@ -77,7 +85,9 @@ Starts the Handler (makes its registered handlers "active").
 
 **returns** the Handler instance.
 
-###
+---
+
+### Handler::throw()
 ```
 public Handler throw( [int $types] )
 ```  
@@ -87,9 +97,12 @@ Sets error types which should be intercepted and thrown as ErrorExceptions.
 parameters:  
 - int **`$types`**  
   The error types to be thrown.  Defaults to `E_ERROR|E_WARNING`; use `0` to stop throwing.
+
 **returns** the Handler instance.
 
-### 
+---
+
+### Handler::unregister()
 ```
 public Handler unregister( void )
 ```  
@@ -97,3 +110,5 @@ public Handler unregister( void )
 Stops the Handler (makes its registered handlers "inactive").  
 
 **returns** the Handler instance.
+
+---
