@@ -114,6 +114,3 @@ $handler->during(function() { trigger_error('foo!', E_USER_NOTICE); });
 trigger_error('foo!', E_USER_NOTICE);
 // Notice: foo! in ...
 ```
-
-Documentation for Handlers is still a work in progess.
-Feedback is welcomed — what's unclear? what could be explained more/better?
