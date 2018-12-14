@@ -25,7 +25,7 @@ Version 2 removes the `isError`, `isWarning`, and `isNotice` methods from the in
 
 Also removed are the `addContext` and `setSeverity` methods. Context and severity are both used mainly in composing the Exceptable message during construct, which means that allowing them to be changed later is inconsistent and misleading — or at the very least, a waste of effort.
 
-The `IsExceptable` Trait
+The _IsExceptable_ Trait
 ------------------------
 
 The base Exceptable implementation is now made in a trait.  The abstract `Exception` class was not removed, so users can still extend from this base class if they wish. But the trait allows Exceptables to be composed as mixins to other exception classes.
