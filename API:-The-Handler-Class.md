@@ -112,3 +112,20 @@ Stops the Handler (makes its registered handlers "inactive").
 **returns** the Handler instance.
 
 ---
+
+### Handler::try()
+```
+public mixed try( callable $callback [, mixed ...$arguments] )
+``` 
+Tries invoking a callback, using the registered exception handler(s) to handle any uncaught exceptions.
+
+parameters:  
+
+- callable **`$callback`**  
+  The callback to invoke.
+- mixed **`...$arguments`**  
+  Argument(s) to pass to the callback.
+
+**returns** the value returned from the callback.
+
+---
