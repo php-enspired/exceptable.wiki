@@ -1,5 +1,12 @@
 Version 2 brings not only improvements, but also breaking changes!
 
+Requires PHP 7.1
+----------------
+
+PHP 7.0 is now end-of-life. You shouldn't be using it!
+
+Note that this is a _minimum_ requirement. PHP 7.1 is now in security-only support and will be EOL on December 1, 2019. If you're still running PHP 7.1, it's time to upgrade!
+
 The _Exceptable_ Interface
 --------------------------
 
@@ -19,7 +26,7 @@ Also removed are the `addContext` and `setSeverity` methods. Context and severit
 The `IsExceptable` Trait
 ------------------------
 
-The next biggest change is structural: the base Exceptable implementation is now made in a trait.  The abstract `Exception` class was not removed, so users can still extend from this base class if they wish. But the trait allows Exceptables to be composed as mixins to other exception classes.
+The base Exceptable implementation is now made in a trait.  The abstract `Exception` class was not removed, so users can still extend from this base class if they wish. But the trait allows Exceptables to be composed as mixins to other exception classes.
 
 PHP and the SPL provide a number of useful exception classes, but in version 1 these could not be used with Exceptables because implementations had to extend from the base class. Now, they can extend from _any_ Throwable, and still use the Exceptable features:
 
