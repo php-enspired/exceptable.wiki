@@ -5,7 +5,7 @@ Requires PHP 7.1
 
 PHP 7.0 is now end-of-life. You shouldn't be using it!
 
-Note that this is a _minimum_ requirement. PHP 7.1 is now in security-only support and will be EOL on December 1, 2019. Exceptables will support 7.1 until that time as well.
+Note that this is a _minimum_ requirement. PHP 7.1 is now in security-only support and will be EOL on December 1, 2019. Exceptables will support 7.1 until that time as well, in order to give users time to migrate existing code to PHP 7.2.
 
 If you're still running PHP 7.1, it's time to upgrade!
 
