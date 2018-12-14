@@ -74,8 +74,8 @@ try {
 }
 ```
 
-Selective Handling
-------------------
+Selective Exceptable Handling
+-----------------------------
 
 The Handler class has a method `during`, which registers the Handler, invokes a callback function, and then un-registers the handler. This allows any exceptions thrown from the callback would be handled by the registered handlers. Critically, this does not mean such exceptions would be _caught_: in fact, it means only uncaught exceptions would be passed to the registered handlers. Execution of the php script would still end once the handlers had completed.
 
