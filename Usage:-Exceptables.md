@@ -23,7 +23,7 @@ class FooException extends Exceptable {
 }
 ```
 
-Exceptables have very flexible constructors.  The arguments are the same as those on the `Throwable` interface — `$message`, `$code`, and `$previous` — with an additional argument `$context` which accepts an array of values you provide (typically, details for the exception message).  The _flexiblity_ is that these arguments are **all optional**.  Often, the only argument you'll need to provide is the error code:
+Exceptables have very straightforward constructors.  The first, and often only, argument you'll need to provide is the error code:
 
 ```php
 <?php
@@ -54,7 +54,7 @@ class FooException extends Exceptable {
 }
 ```
 
-The `tr_message` is a _translatable message_.  It takes named {placeholders} from contextual information your code will provide at runtime.  If a value for a named placeholder is not provided, then the Exceptable will fall back on using the default message.
+The `tr_message` is a _translatable message_.  It takes named `{placeholders}` from contextual information your code will provide at runtime.  If a value for a named placeholder is not provided, then the Exceptable will fall back on using the default message.
 
 ```php
 <?php
@@ -62,8 +62,6 @@ The `tr_message` is a _translatable message_.  It takes named {placeholders} fro
 throw new FooException(FooException::UNKNOWN_FOO, ['foo' => 'foobedobedoo']);
 // Fatal error: Uncaught FooException: i don't know who, you think is foo, but it's not foobedobedoo in ...
 ```
-
-`$context` can also be provided later, after instantiation, via the `addContext()` method.  Values provided this way will be merged with existing values.
 
 ### handling exceptables
 
@@ -77,12 +75,18 @@ use at\exceptable\Exception as Exceptable;
 class FooException extends Exceptable {
 
   const UNKNOWN_FOO = 1;
+  const SCARY_FOO = 2;
 
   const INFO = [
     self::UNKNOWN_FOO => [
       'message' => 'unknown foo',
       'severity' => Exceptable::WARNING,
       'tr_message' => "i don't know who, you think is foo, but it's not {foo}"
+    ],
+    self::SCARY_FOO => [
+      'message' => 'scary foo',
+      'severity' => Exceptable::ERROR,
+      'tr_message' => "Ph'nglui mglw'nafh {Cthulhu} R'lyeh wgah'nagl fhtagn"
     ]
   ];
 }
@@ -92,7 +96,6 @@ class FooException extends Exceptable {
 <?php
 
 try {
-  // here we don't provide a severity, so it defaults to WARNING as we defined above
   throw new FooException(FooException::UNKNOWN_FOO, ['foo' => 'foobedobedoo']);
 } catch (FooException $e) {
   handleFoo($e);
@@ -100,23 +103,23 @@ try {
 }
 
 try {
-  throw (new FooException(FooException::UNKNOWN_FOO, ['foo' => 'cthulhu']))
-    ->setSeverity(Exceptable::ERROR);
+  throw (new FooException(FooException::SCARY_FOO, ['Cthulhu' => 'foo']));
 } catch (FooException $e) {
   handleFoo($e);
   // RUN AWAY, RUN AWAY
 }
 
 function handleFoo(FooException $e) {
-  if ($e->isWarning()) {
-    error_log($e->getMessage());
-    introduceFoo($e->getContext()['foo']);
-    return;  // everyone is happy
-  }
-  if ($e->isError()) {
-    error_log($e->__toString());
-    foo_RUN_AWAY_RUN_AWAY();
-    die(1);
+  switch ($e->getSeverity()) {
+    case Exceptable::WARNING:
+      error_log($e->getMessage());
+      introduceFoo($e->getContext()['foo']);
+      return;  // everyone is happy
+    case Exceptable::ERROR:
+    default:
+      error_log($e->__toString());
+      foo_RUN_AWAY_RUN_AWAY();
+      die(1);
   }
 }
 ```
@@ -125,7 +128,7 @@ function handleFoo(FooException $e) {
 
 In the above examples, you might have noticed some of those useful utilities.
 
-The **`getSeverity()`** method might be familiar to you, if you've ever seen `ErrorException`s (hey, now you have a concrete idea of what you can pass as that argument).  As shown, we also have convenience methods for checking the exceptable severity: `isError()`, `isWarning()`, and `isNotice()`.
+The **`getSeverity()`** method might be familiar to you, if you've ever seen `ErrorException`s (hey, now you have a concrete idea of what you can pass as that argument).
 
 Since we can pass a `$context` array to the Exceptable, it makes sense that we'd have a **`getContext()`** method to get it back.
 
