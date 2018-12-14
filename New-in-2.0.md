@@ -14,4 +14,53 @@ Version 2 simplifies the constructor with a single signature, and removes the `$
 
 Version 2 removes the `isError`, `isWarning`, and `isNotice` methods from the interface. These were convenience methods, and rarely used. Check the return value of `getSeverity` directly instead.
 
-Also removed are the `addContext` and `setSeverity` methods. Context and severity are both used mainly in composing the Exceptable message during construct, which means that allowing them to be changed later is inconsistent — or at the very least, is a waste of effort.
+Also removed are the `addContext` and `setSeverity` methods. Context and severity are both used mainly in composing the Exceptable message during construct, which means that allowing them to be changed later is inconsistent and misleading — or at the very least, a waste of effort.
+
+The `IsExceptable` Trait
+------------------------
+
+The next biggest change is structural: the base Exceptable implementation is now made in a trait.  The abstract `Exception` class was not removed, so users can still extend from this base class if they wish. But the trait allows Exceptables to be composed as mixins to other exception classes.
+
+PHP and the SPL provide a number of useful exception classes, but in version 1 these could not be used with Exceptables because implementations had to extend from the base class. Now, they can extend from _any_ Throwable, and still use the Exceptable features:
+
+```php
+<?php
+
+namespace Foo;
+
+use InvalidArgumentException;
+use at\Exceptable\ {
+  Exceptable,
+  IsExceptable
+};
+
+class BadFooArg extends InvalidAgrumentException implements Exceptable {
+  use IsExceptable;
+
+  // . . .
+}
+```
+```php
+<?php
+
+use Foo\BadFooArg;
+use at\Exceptable\Exceptable;
+
+try {
+  throw new BadFooArg(. . .);
+} catch (BadFooArg $e) {
+  // catches it!
+}
+
+try {
+  throw new BadFooArg(. . .);
+} catch (Exceptable $e) {
+  // catches it!
+}
+
+try {
+  throw new BadFooArg(. . .);
+} catch (InvalidArgumentException $e) {
+  // catches it!
+}
+```
