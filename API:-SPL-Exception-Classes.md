@@ -4,7 +4,7 @@ Classes that extend each of PHP's built-in SPL Exceptions are included. These pr
 
 ## Spl Exceptables
 
-| Exceptable Class                           | Base Error Code       | Extends From             |
+| Exceptable Class                           | Generic Error Code    | Extends From             |
 |--------------------------------------------|-----------------------|--------------------------|
 | at\exceptable\Spl\LogicException           | ::PROGRAM_LOGIC_ERROR | LogicException           |
 | at\exceptable\Spl\BadFunctionCallException | ::BAD_FUNCTION_CALL   | BadFunctionCallException |
