@@ -24,6 +24,7 @@ For more information about SPL Exceptions, see [the php manual](https://php.net/
 
 ## Examples
 
+The Spl _Exceptables_ extend from the built-in Spl Exceptions, and so can be caught using their corresponding Spl Exception class. Each Spl _Exceptable_ also defines a base error code for generic use, and so is ready to use out-of-the-box.
 ```
 <?php
 namespace Example1;
@@ -37,6 +38,12 @@ try {
   echo $e->getMessage();  // Runtime error
 }
 ```
+
+The Spl _Exceptables_ are better used as base classes for your application's own Exception classes, with more fine-grained error codes.
+
+When extending an Spl _Exceptable_ class, there are two things to note:
+- Start your error codes at `2`. This is so your error codes don't conflict with the _Exceptable_'s base error code, `1`.
+- Preserve the _Exceptable_'s base error information by adding its `INFO` to your class's `INFO` using the array union (`+`) operator.
 ```
 <?php
 namespace Example2;
