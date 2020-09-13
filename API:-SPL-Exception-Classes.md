@@ -1,6 +1,6 @@
 Exceptable classes that extend each of PHP's built-in SPL Exceptions are provided. These provide convenient base classes to build your own Exceptables from that can also be handled in an exceptable-agnostic way.
 
-## Spl Exceptables
+## Spl _Exceptable_ s
 
 | Exceptable Class                           | Generic Error Code    | Extends From             |
 |--------------------------------------------|-----------------------|--------------------------|
