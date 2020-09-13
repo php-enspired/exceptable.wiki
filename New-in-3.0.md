@@ -4,7 +4,7 @@
 
 PHP 7.2 is now end-of-life. You shouldn't be using it!
 
-Note that this is a minimum requirement. PHP 7.2 is now in security-only support and will be EOL on November 30, 2020. 
+Note that this is a minimum requirement. [PHP 7.2 is now in security-only support and will be EOL on November 30, 2020](https://php.net/supported-versions). 
 
 Version 2 will be supported until that time as well, in order to give existing users time to migrate to PHP 7.3. On December 1st, however, version 2.0 will become unsupported.
 
