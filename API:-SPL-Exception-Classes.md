@@ -41,7 +41,7 @@ try {
 
 The Spl _Exceptables_ are better used as base classes for your application's own Exception classes, with more fine-grained error codes.
 
-When extending an Spl _Exceptable_ class, it's best to preserve the _Exceptable_'s base error information by adding its `INFO` to your class's `INFO` with the array union operator (`+`).
+When extending an Spl _Exceptable_ class, it's best to preserve the _Exceptable_'s base error information by adding its `INFO` to your class's `INFO` using the array union operator (`+`).
 ```
 <?php
 namespace Example2;
