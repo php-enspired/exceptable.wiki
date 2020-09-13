@@ -41,9 +41,7 @@ try {
 
 The Spl _Exceptables_ are better used as base classes for your application's own Exception classes, with more fine-grained error codes.
 
-When extending an Spl _Exceptable_ class, there are two things to note:
-- Start your error codes at `2`. This is so your error codes don't conflict with the _Exceptable_'s base error code, `1`.
-- Preserve the _Exceptable_'s base error information by adding its `INFO` to your class's `INFO` using the array union (`+`) operator.
+When extending an Spl _Exceptable_ class, it's best to preserve the _Exceptable_'s base error information by adding its `INFO` to your class's `INFO` with the array union operator (`+`).
 ```
 <?php
 namespace Example2;
@@ -53,7 +51,7 @@ use at\exceptable\Spl\InvalidArgumentException as InvalidArgumentExceptable;
 
 class MyInvalidArgument extends InvalidArgumentExceptable {
 
-  public const MOST_BOGUS = 2;
+  public const MOST_BOGUS = 1;
   public const INFO = parent::INFO + [
     self::MOST_BOGUS => [
       "message" => "A Most Bogus argument",
