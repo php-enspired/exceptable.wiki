@@ -33,7 +33,7 @@ use RuntimeException;
 use at\exceptable\Spl\RuntimeException as RuntimeExceptable;
 
 try {
-  throw new RuntimeExceptable(RuntimeExceptable::RUNTIME_ERROR);
+  throw new RuntimeExceptable();
 } catch (RuntimeException $e) {
   echo $e->getMessage();  // Runtime error
 }
