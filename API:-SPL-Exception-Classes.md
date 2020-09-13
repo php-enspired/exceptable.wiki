@@ -4,6 +4,7 @@ Classes that extend each of PHP's built-in SPL Exceptions are included. These pr
 
 ## Spl Exceptables
 
++--------------------------------------------+---------------------------------------------------------------+--------------------------+
 | Exceptable Class                           | Base Error Code                                               | Extends From             |
 +--------------------------------------------+---------------------------------------------------------------+--------------------------+
 | at\exceptable\Spl\LogicException           |         at\exceptable\Spl\LogicException::PROGRAM_LOGIC_ERROR | LogicException           |
@@ -19,6 +20,7 @@ Classes that extend each of PHP's built-in SPL Exceptions are included. These pr
 | at\exceptable\Spl\RangeException           |                at\exceptable\Spl\RangeException::OUT_OF_RANGE | RangeException           |
 | at\exceptable\Spl\UnderflowException       |               at\exceptable\Spl\UnderflowException::UNDERFLOW | UnderflowException       |
 | at\exceptable\Spl\UnexpectedValueException |  at\exceptable\Spl\UnexpectedValueException::UNEXPECTED_VALUE | UnexpectedValueException |
++--------------------------------------------+---------------------------------------------------------------+--------------------------+
 
 For more information about SPL Exceptions, see [the php manual](https://php.net/spl.exceptions) or [this pretty decent WebDevEtc article](https://webdevetc.com/blog/why-you-should-use-spl-exceptions-in-php-for-better-exception-handling).
 
