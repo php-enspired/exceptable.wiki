@@ -1,6 +1,6 @@
 # SPL Exceptable Classes
 
-Classes that extend each of PHP's built-in SPL Exceptions are included. These provide convenient base classes to build your Exceptables from that can also be handled in an exceptable-agnostic way.
+Exceptable classes that extend each of PHP's built-in SPL Exceptions are provided. These provide convenient base classes to build your own Exceptables from that can also be handled in an exceptable-agnostic way.
 
 ## Spl Exceptables
 
