@@ -22,7 +22,7 @@ For more information about SPL Exceptions, see [the php manual](https://php.net/
 
 ## Examples
 
-The Spl _Exceptables_ extend from the built-in Spl Exceptions, and so can be caught using their corresponding Spl Exception class. Each Spl _Exceptable_ also defines a base error code for generic use, and so is ready to use out-of-the-box.
+The Spl _Exceptables_ extend from the built-in Spl Exceptions, and so can be caught using their corresponding Spl Exception class. Each Spl _Exceptable_ also has a default error code for generic use, and so in a pinch can be used "out-of-the-box."
 ```
 <?php
 namespace Example1;
