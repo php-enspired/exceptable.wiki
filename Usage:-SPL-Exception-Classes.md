@@ -3,7 +3,7 @@ Exceptable classes that extend each of PHP's built-in SPL Exceptions are provide
 ## Spl _Exceptables_
 
 | Exceptable Class                           | Default Error Code    | Extends From             |
-|-------------------------------------------:|-----------------------|--------------------------|
+|-------------------------------------------:|:----------------------|--------------------------|
 |           at\exceptable\Spl\LogicException | ::PROGRAM_LOGIC_ERROR | LogicException           |
 | at\exceptable\Spl\BadFunctionCallException | ::BAD_FUNCTION_CALL   | BadFunctionCallException |
 |   at\exceptable\Spl\BadMethodCallException | ::BAD_METHOD_CALL     | BadMethodCallException   |
