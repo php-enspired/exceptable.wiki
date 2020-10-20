@@ -1,6 +1,6 @@
 # Contents
 
-### 3.0 is Coming Soon!
+### 3.0 is Here!
 
 - [New in 3.0](https://github.com/php-enspired/exceptable/wiki/New-in-3.0)
 
