@@ -1,6 +1,4 @@
-# Version 3.0 is Coming Soon!
-
-_Check out [the RC branch](https://github.com/php-enspired/exceptable/tree/3.0-rc)_.
+Version 3.0 was released on October 11, 2002 and is a major upgrade from version 2.
 
 ## Requires PHP 7.3
 
