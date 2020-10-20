@@ -110,7 +110,7 @@ try {
     introduceFoo($e->getContext()["foo"]);
   } else {
     // nnnope
-    RUN_AWAY_RUN_AWAY();
+    RUN_AWAY_RUN_AWAY($e->getRoot()->getMessage());
   }
 }
 ```
