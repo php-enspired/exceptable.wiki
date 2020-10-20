@@ -4,7 +4,7 @@ The `IsExceptable` trait provides a complete base implementation for the `Except
 - `use` the `IsExceptable` trait
 - define your error codes and `INFO`.
 
-Even easier, however, is to `extend` from one of the [SplExceptables](https://github.com/php-enspired/exceptable/wiki/Usage:-SPL-Exception-Classes).
+**Even easier**, however, is to `extend` from one of the [SplExceptables](https://github.com/php-enspired/exceptable/wiki/Usage:-SPL-Exception-Classes).
 
 ### your first exceptable
 
