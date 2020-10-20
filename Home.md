@@ -55,8 +55,6 @@ throw new FooException(FooException::UNKNOWN_FOO, $context);
 // i don't know who, you think is foo, but it's not foobedobedoo
 ```
 
-see more in [the wiki](https://github.com/php-enspired/exceptable/wiki).
-
 Version 2 will reach End-of-Life on November 30, 2020.
 ------------------------------------------------------
 
