@@ -123,7 +123,7 @@ We can use the **`is()`** method to identify Exceptables by their class and code
 
 Since we can pass a `$context` array to the Exceptable, it makes sense that we'd have a **`getContext()`** method to get it back.
 
-When you have a chain of previous exception(s), it's common that the _initial_ exception is of more interest than other, intermediate exceptions; so we have **`getRoot()`** to get it directly.
+When you have a chain of previous exception(s), it's common that the _initial_ exception is of more interest than other, intermediate exceptions; so we have **`getRoot()`** to get it directly (if there is no previous exception, no problem).
 
 ### extending exceptables
 
