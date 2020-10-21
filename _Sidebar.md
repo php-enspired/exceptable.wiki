@@ -8,13 +8,13 @@
 
 - [Exceptables](https://github.com/php-enspired/exceptable/wiki/Usage:-Exceptables)
 - [Spl Exceptables](https://github.com/php-enspired/exceptable/wiki/Usage:-SPL-Exception-Classes)
-- [Handlers](https://github.com/php-enspired/exceptable/wiki/API:-The-Handler-Class)
+- [Handlers](https://github.com/php-enspired/exceptable/wiki/Usage:-Handlers)
 - [Making and Testing Exceptables for Your Own Project (coming soon!)](#)
 
 ### Api
 
 - [The `Exceptable` Interface](https://github.com/php-enspired/exceptable/wiki/API:-The-Exceptable-Interface)
-- [The `Handler` Class](https://github.com/php-enspired/exceptable/wiki/Usage:-Handlers)
+- [The `Handler` Class](https://github.com/php-enspired/exceptable/wiki/API:-The-Handler-Class)
 
 ### More
 
