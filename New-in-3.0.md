@@ -1,4 +1,4 @@
-Version 3.0 was released on October 11, 2002 and is a major upgrade from version 2.
+Version 3.0 was released on October 11, 2020 and is a major upgrade from version 2.
 
 ## Requires PHP 7.3
 
