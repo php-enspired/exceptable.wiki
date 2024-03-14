@@ -2,115 +2,81 @@ The `IsExceptable` trait provides a complete base implementation for the `Except
 - `extend` a `Throwable` class
 - `implement` the `Exceptable` interface
 - `use` the `IsExceptable` trait
-- define your error codes and `INFO`.
 
-**Even easier**, however, is to `extend` from one of the [SplExceptables](https://github.com/php-enspired/exceptable/wiki/Usage:-SPL-Exception-Classes).
+**Even easier**, however, is to `extend` from one of the [SplExceptables](https://github.com/php-enspired/exceptable/wiki/Usage:-Errors).
 
 ### your first exceptable
 
-Here's a brief example Exceptable:
+These examples will all use the following Error enum:
 ```php
-<?php
+use at\exceptable\ {
+  Error,
+  IsError
+};
 
-use AT\Exceptable\Spl\RuntimeException;
+enum FooError : int implements Error {
+  use IsError;
 
-class FooException extends RuntimeException {
+  case UnknownFoo = 1;
+  case SpookyFoo = 2;
 
-  // define your error code.
-  const UNKNOWN_FOO = 1;
-
-  // define information about your errors (indexed by error code).
-  // at a minimum, include a message.
-  const INFO = [
-    self::UNKNOWN_FOO => ["message" => "unknown foo"]
+  public const MESSAGES = [
+    self::UnknownFoo->name => "i don't know who, you think is foo, but it's not {foo}",
+    self::CthulFoo->name => "ph'nglui mglw'nafh {foo} r'lyeh wgah'nagl fhtagn"
   ];
-
-  // that's it
 }
 ```
+_[learn more about Error enums](https://github.com/php-enspired/exceptable/wiki/Usage:-SPL-Exception-Classes)._
 
-Exceptables have very straightforward constructors.  The first, and often only, argument you'll need to provide is the error code:
-
+So here's a brief example Exceptable in three steps:
 ```php
 <?php
 
-throw new FooException(FooException::UNKNOWN_FOO);
-// Fatal error: Uncaught FooException: unknown foo ...
+// step one
+use at\exceptable\Spl\RuntimeException;
+
+// step two
+class FooException extends RuntimeException {}
+
+// step three
+```
+```php
+// there's no step three
+```
+
+Exceptables have very straightforward constructors.  The first, and often only, argument you'll need to provide is the Error case:
+```php
+<?php
+
+throw new FooException(FooError::UnknownFoo);
+// Fatal error: Uncaught FooException: FooError.UnknownFoo
 ```
 
 ### adding context
 
-Note, our Exceptable set the proper exception message for us.  But, this message is generic and fairly useless.  Let's add some `$context`.
-
+Note, our Exceptable set the proper exception message for us. But, this message has no details and fairly useless. Why didn't it use the full message that FooError defined? Let's add some `$context`.
 ```php
 <?php
 
-use AT\Exceptable\Spl\RuntimeException;
-
-class FooException extends RuntimeException {
-
-  const UNKNOWN_FOO = 1;
-
-  const INFO = [
-    self::UNKNOWN_FOO => [
-      "message" => "unknown foo",
-      "format" => "i don't know who, you think is foo, but it's not {foo}"
-    ]
-  ];
-}
-```
-
-Here, `format` is a _message formatting string_.  It takes named `{placeholders}` from contextual information your code will provide at runtime.  If a value for a named placeholder is not provided, then the Exceptable will fall back on using the default message.
-
-```php
-<?php
-
-throw new FooException(FooException::UNKNOWN_FOO, ["foo" => "foobedobedoo"]);
-// Fatal error: Uncaught FooException: i don't know who, you think is foo, but it's not foobedobedoo ...
+throw new FooException(FooError::UnknownFoo, ["foo" => "foobedobedoo"]);
+// Fatal error: Uncaught FooException: FooError.UnknownFoo: i don't know who, you think is foo, but it's not foobedobedoo
 ```
 
 ### handling exceptables
 
-Uncaught exceptions are great and all, but what if we want to catch them?  How do we know what to do with them?  Because your error conditions have codes, your program can read Exceptables almost as well as you can - without looking at the message at all.
-
-```php
-<?php
-
-use AT\Exceptable\Spl\RuntimeException;
-
-class FooException extends RuntimeException {
-
-  const UNKNOWN_FOO = 1;
-  const SPOOKY_FOO = 2;
-
-  const INFO = [
-    self::UNKNOWN_FOO => [
-      "message" => "unknown foo",
-      "format" => "i don't know who, you think is foo, but it's not {foo}"
-    ],
-    self::SCARY_FOO => [
-      "message" => "woooo spooky foo",
-      "format" => "Ph'nglui mglw'nafh {foo} R'lyeh wgah'nagl fhtagn"
-    ]
-  ];
-}
-```
-
+Uncaught exceptions are great and all, but what if we want to catch them?  How do we know what to do with them?  Because you have defined error cases, your program can read Exceptables almost as well as you can - without looking at the message at all.
 ```php
 <?php
 
 try {
-  $e = rand(0, 1) ?
-    new FooException(FooException::UNKNOWN_FOO, ["foo" => "foobedobedoo"]) :
-    new FooException(FooException::SPOOKY_FOO, ["foo" => "Cthulhu"]);
-  throw $e;
-} catch (FooException $e) {
-  if (FooException::is($e, FooException::UNKNOWN_FOO)) {
+  aFunctionThatThrowsFooException();
+} catch (FooException $x) {
+  if ($x->is(FooException::UnknownFoo)) {
     // we know how to handle this; everyone can be happy
-    introduceFoo($e->getContext()["foo"]);
+    introduceFoo($x->getContext()["foo"]);
   } else {
-    // nnnope
-    RUN_AWAY_RUN_AWAY($e->getRoot()->getMessage());
+    // nnnnope too spooky
+    throw $x;
   }
 }
 ```
@@ -119,7 +85,9 @@ try {
 
 In the above examples, you might have noticed some of those useful utilities.
 
-We can use the **`is()`** method to identify Exceptables by their class and code.
+We can use the **`is()`** method to identify Exceptables by their Error case.
+
+Similarly, there is **`has()`** to see if the Exceptable, or any "previous" exceptions, match a given Error case.
 
 Since we can pass a `$context` array to the Exceptable, it makes sense that we'd have a **`getContext()`** method to get it back.
 
