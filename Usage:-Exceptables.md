@@ -5,8 +5,6 @@ The `IsExceptable` trait provides a complete base implementation for the `Except
 
 **Even easier**, however, is to `extend` from one of the [SplExceptables](https://github.com/php-enspired/exceptable/wiki/Usage:-Errors).
 
-### your first exceptable
-
 These examples will all use the following Error enum:
 ```php
 use at\exceptable\ {
@@ -27,6 +25,8 @@ enum FooError : int implements Error {
 }
 ```
 _[learn more about Error enums](https://github.com/php-enspired/exceptable/wiki/Usage:-SPL-Exception-Classes)._
+
+### your first exceptable
 
 So here's a brief example Exceptable in three steps:
 ```php
