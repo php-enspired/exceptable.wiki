@@ -70,7 +70,7 @@ try {
 } catch (FooException $x) {
   if ($x->is(FooException::UnknownFoo)) {
     // we know how to handle this; everyone can be happy
-    introduceFoo($x->getContext()["foo"]);
+    introduceFoo($x->context()["foo"]);
   } else {
     // nnnnope too spooky
     throw $x;
