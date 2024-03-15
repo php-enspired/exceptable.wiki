@@ -57,6 +57,10 @@ throw new FooException(FooError::UnknownFoo, ["foo" => "foobedobedoo"]);
 // Fatal error: Uncaught FooException: FooError.UnknownFoo: i don't know who, you think is foo, but it's not foobedobedoo
 ```
 
+### "previous" exceptions
+
+Just like normal exceptions, you can pass a `$previous` exception (_exceptable_ or not) as the third argument.
+
 ### handling exceptables
 
 Uncaught exceptions are great and all, but what if we want to catch them?  How do we know what to do with them?  Because you have defined error cases, your program can read Exceptables almost as well as you can - without looking at the message at all.
