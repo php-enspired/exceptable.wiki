@@ -21,7 +21,7 @@ enum FooError : int implements Error {
   ];
 }
 ```
-_[learn more about Error enums](https://github.com/php-enspired/exceptable/wiki/Usage:-SPL-Exception-Classes)._
+_[learn more about Error enums](https://github.com/php-enspired/exceptable/wiki/Usage:-Error-enums)._
 
 ### your first exceptable
 
