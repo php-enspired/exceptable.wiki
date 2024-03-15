@@ -7,6 +7,7 @@
 ### Usage
 
 - [Exceptables](https://github.com/php-enspired/exceptable/wiki/Usage:-Exceptables)
+- [Error enums](https://github.com/php-enspired/exceptable/wiki/Usage:-Error-enums)
 - [Spl Errors](https://github.com/php-enspired/exceptable/wiki/Usage:-SPL-Errors)
 - [Handlers](https://github.com/php-enspired/exceptable/wiki/Usage:-Handlers)
 - [Making and Testing Exceptables for Your Own Project (coming soon!)](#)
