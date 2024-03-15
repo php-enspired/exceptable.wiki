@@ -1,6 +1,6 @@
 The `IsExceptable` trait provides a complete base implementation for the `Exceptable` interface.  A working implementation is easy: `extend` a `Throwable` class, `implement` the `Exceptable` interface, and `use` the `IsExceptable` trait
 
-**Even easier**, however, is to `extend` from one of the [SplExceptables](https://github.com/php-enspired/exceptable/wiki/Api:-Spl-Exceptables).
+**Even easier**, however, is to `extend` from one of the [Spl Exceptables](https://github.com/php-enspired/exceptable/wiki/Api:-Spl-Exceptables).
 
 These examples will all use the following Error enum:
 ```php
