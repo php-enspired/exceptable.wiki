@@ -86,9 +86,9 @@ We can use the **`is()`** method to identify Exceptables by their Error case.
 
 Similarly, there is **`has()`** to see if the Exceptable, or any "previous" exceptions, match a given Error case.
 
-Since we can pass a `$context` array to the Exceptable, it makes sense that we'd have a **`getContext()`** method to get it back.
+Since we can pass a `$context` array to the Exceptable, it makes sense that we'd have a **`context()`** method to get it back.
 
-When you have a chain of previous exception(s), it's common that the _initial_ exception is of more interest than other, intermediate exceptions; so we have **`getRoot()`** to get it directly (if there is no previous exception, no problem).
+When you have a chain of previous exception(s), it's common that the _initial_ exception is of more interest than other, intermediate exceptions; so we have **`root()`** to get it directly (if there is no previous exception, no problem).
 
 ### extending exceptables
 
