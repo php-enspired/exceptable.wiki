@@ -17,7 +17,7 @@ enum FooError : int implements Error {
 
   public const MESSAGES = [
     self::UnknownFoo->name => "i don't know who, you think is foo, but it's not {foo}",
-    self::CthulFoo->name => "ph'nglui mglw'nafh {foo} r'lyeh wgah'nagl fhtagn"
+    self::SpookyFoo->name => "ph'nglui mglw'nafh {foo} r'lyeh wgah'nagl fhtagn"
   ];
 }
 ```
