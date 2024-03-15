@@ -34,8 +34,6 @@ use at\exceptable\Spl\RuntimeException;
 
 // step two
 class FooException extends RuntimeException {}
-
-// step three
 ```
 ```php
 // there's no step three
