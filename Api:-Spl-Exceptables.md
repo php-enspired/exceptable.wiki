@@ -39,3 +39,9 @@ Always prefer to use subtypes where possible.
 - **`UnexpectedValueException`**
   Exception thrown if a value does not match with a set of values.
   Typically this happens when a function calls another function and expects the return value to be of a certain type or value not including arithmetic or buffer related errors.
+
+Why use Spl Exceptables?
+------------------------
+
+Aside from inheriting the semantics, Spl Exceptions are _standardized_ and built-in.
+Extending from them make your exceptions more understandable to more code, even if that code doesn't know what an _exceptable_ is.
