@@ -1,137 +1,103 @@
-![](https://img.shields.io/github/release/php-enspired/exceptable.svg)  ![](https://img.shields.io/badge/PHP-8.2-blue.svg?colorB=8892BF)  ![](https://img.shields.io/badge/license-GPL_3.0_only-blue.svg)
+![](https://img.shields.io/github/release/php-enspired/exceptable.svg)  ![](https://img.shields.io/badge/PHP-8.3-blue.svg?colorB=8892BF)  ![](https://img.shields.io/badge/license-MPL.2.0-orange.svg)
 
 how exceptable!
 ===============
 
-_Exceptables_ make exceptions exceptional.  Exceptables provide some nice utility methods, but the main benefit is having a way to conveniently and quickly organize all the error cases in your application.
+A lot of php code treats exceptions in an ad-hoc way: throwing a plain `Exception` instance with a message written inline. Then, when (...if?) you look at your error log, you have to start working backwards to figure out the state of the application at that time. This can be frustrating and painful.
 
-Exceptables are easy to create and pass details to, they provide access to error info for both humans and code, and make it easy to extend, add, and maintain error handling code as your application grows.
+_Exceptables_ make exceptions exceptional. Exceptables:
+- ✓ are easy to create and pass details to
+- ✓ are readable by both humans and your application code
+- ✓ can provide a wealth of runtime information about the state of things that led to the problem
+- ✓ make it easy to add, adapt, and maintain error handling code as your application grows
+
+More importantly, when throwing an Exceptable, you can include any additional information that might be helpful - values of arguments or local variables, details about state, whole objects, anything! This _context_ is good for adding details to the error message, but can also be sent to log aggregation tools, and even be used at runtime to inspect the error and recover or fail gracefully.
 
 dependencies
 ------------
 
-Requires php 8.2 or later.
+Requires php 8.3 or later.
 
 ICU support requires the `intl` extension.
 
 installation
 ------------
 
-Recommended installation method is via [Composer](https://getcomposer.org/): simply `composer require php-enspired/exceptable`.
+Recommended installation method is via [Composer](https://getcomposer.org/):
+
+simply `composer require "php-enspired/exceptable:^6"`
 
 a quick taste
 -------------
 ```php
 <?php
-
 use at\exceptable\ {
-  Error,
-  Handler\ExceptionHandler,
-  Handler\Handler,
-  IsError
+  Fault,
+  EnumeratesFaults
 };
 
-// a simple Error, just for you
-enum FooError : int implements Error {
-  use IsError;
+// A simple Fault, just for you
+enum ProcessFault : string implements Fault {
+  use EnumeratesFaults;
 
-  case UnknownFoo = 1;
-  public const MESSAGES = [
-    self::UnknownFoo->name => "i don't know who, you think is foo, but it's not {foo}"
-  ];
+  case NotReady = "{type} is not ready (status is '{status}')";
 }
 
-(FooError::UnknownFoo)(["foo" => "foobedobedoo"]);
-// on your screen:
-// Fatal error: Uncaught at\exceptable\Spl\RuntimeException: i don't know who, you think is foo, but it's not foobedobedoo
+class Example {
+  public function __construct( public ExampleStatus $status ) {}
+}
+enum ExampleStatus {
+  case Preparing;
+  case Ready;
+}
 
-$handler = new Handler();
-$handler->onException(new class() implements ExceptionHandler {
-    public function run(Throwable $t) {
-      error_log($t->getMessage());
-      return true;
-    }
-  });
-$handler->register();
+$example = new Example(ExampleStatus::Preparing);
+if ($example->status !== ExampleStatus::Ready) {
+  throw (ProcessFault::NotReady)([
+    "type" => $example::class,
+    "status" => $example->status
+  ]);
+}
 
-(FooError::UnknownFoo)(["foo" => "foobedobedoo"]);
-// in your error log:
-// i don't know who, you think is foo, but it's not foobedobedoo
+// results in:
+//  Fatal error: Uncaught at\exceptable\Spl\RuntimeException: ProcessError.NotReady: Example is not ready (status is 'preparing')
 ```
 
-errors as values
-----------------
+Having faults available to your application also means you _don't have to_ throw exceptions: your methods can return first-class error values. This approach encourages handling error cases more carefully and closer to their source and is also a benefit to static analysis. See [Larry Garfield's excellent article "_A Naked Result_"](https://peakd.com/hive-168588/@crell/much-ado-about-null#anakedresult) for more about this idea and its benefits.
 
-Having errors available to your application as normal values also makes _not_ throwing exceptions a viable solution. The _Result pattern_, for example, is a functional programming approach to error handling that treats error conditions as normal, expected return values. This can encourage you to consider how to handle error cases more carefully and closer to their source, as well as being a benefit to static analysis and comprehensibility in general. See [Larry Garfield's excellent article](https://peakd.com/hive-168588/@crell/much-ado-about-null) for more.
+### read more in [the wiki](https://github.com/php-enspired/exceptable/wiki).
 
-```php
-<?php
-
-use at\exceptable\ {
-  Error,
-  IsError
-};
-
-enum FooError : int implements Error {
-  use IsError;
-
-  case TheyToldMeToDoIt = 1;
-  public const MESSAGES = [
-    self::TheyToldMeToDoIt->name => "ooh noooooooooooooooooo!"
-  ];
-}
-
-function foo(bool $fail) : string|FooError {
-  return $fail ?
-    FooError::TheyToldMeToDoIt :
-    "woooooooooooooooooo hoo!";
-}
-
-$bool = maybeTrueMaybeFalse();
-$result = foo($bool);
-if ($result instanceof FooError) {
-  echo $result->message();
-  // outputs "ooh noooooooooooooooooo!"
-
-  $bool = ! $bool;
-  $result = foo($bool);
-}
-
-echo $result;
-// outputs "woooooooooooooooooo hoo!"
-```
-...and if you want to make _everybody_ mad, you can still throw them.
-```php
-throw $result(["yes" => "i know i'm horrible"]);
-```
-
-see more in [the wiki](https://github.com/php-enspired/exceptable/wiki).
-
-Version 5.0
+Version 6.0
 -----------
 
-**Version 5** requires PHP 8.2 or greater.
-- ICU messaging system overhauled and published to its own package!
-  Check out [php-enspired/peekaboo](https://packagist.org/packages/php-enspired/peekaboo) - using _exceptable_ means you get it for free, so take advantage!
-- Introduces the _Error_ interface for enums, making errors into first-class citizens and opening up the ability to handle errors as values.
-  Adds an `SplError` enum for php's built-in exception types.
-- Reworks and improves functionality for Exceptables and the Handler.
-  Error / Exception / Shutdown Handlers now have explicit interfaces, as do debug log entries.
+**6.0** requires PHP 8.3 or greater.
 
-[Read the release notes.](https://github.com/php-enspired/exceptable/wiki/new-in-5.0)
+It also changes the api fairly substantially in two ways:
+- The focus is changing from excpetions to more of a **Fault** (formerly, "Error")-first approach.
+- Many of the old error "handling" utilities are removed in favor of more practical tools that help you use faults and exceptables in your own code, while also smoothing out usage of other code that doesn't.
+
+**Additionally, _exceptable_ is now released under the Mozilla Public License, version 2.**
+
+Previously, the software was released under the GPLv3. That license's strong copyleft protections were a major factor in the decision to use it, but it has become apparent that their interpretations of what constitutes "combined works" was much broader than I'd understood it to be. Specifically, merely declaring this package as a dependency (e.g., via composer), without actually modifying and/or including/distributing the code with your software, was never intended to trigger these protections.
+
+If you are using a previous version of this software licensed under the GPLv3, and would prefer to use it under the MPL instead, please [contact me](relicense@enspi.red). I will grant the relicensing and waive enforcement action against you arising from any noncompliance with the GPLv3, if it would be permissible under the MPL.
+
+[Read the release notes.](https://github.com/php-enspired/exceptable/wiki/new-in-6.0)
 
 docs
 ----
 
-### Api
-- [The `Exceptable` Interface](https://github.com/php-enspired/exceptable/wiki/API:-The-Exceptable-Interface)
-- [The `Error` Interface](https://github.com/php-enspired/exceptable/wiki/API:-The-Error-Interface)
-- [The `Handler` Class](https://github.com/php-enspired/exceptable/wiki/API:-The-Handler-Class)
 ### Usage
-- [Exceptables](https://github.com/php-enspired/exceptable/wiki/Usage:-Exceptables)
-- [Spl Errors](https://github.com/php-enspired/exceptable/wiki/Usage:-SPL-Errors)
+- [Faults and Exceptables](https://github.com/php-enspired/exceptable/wiki/Usage:-Faults-and-Exceptables)
+- [Spl Faults and Exceptables](https://github.com/php-enspired/exceptable/wiki/Usage:-Spl-Faults-and-Exceptables)
 - [Handlers](https://github.com/php-enspired/exceptable/wiki/Usage:-Handlers)
-- [Making and Testing Exceptables for Your Own Project (coming soon!)](#)
+
+### Api
+- [The `Fault` Interface](https://github.com/php-enspired/exceptable/wiki/API:-The-Fault-Interface)
+- [The `Exceptable` Interface](https://github.com/php-enspired/exceptable/wiki/API:-The-Exceptable-Interface)
+- [The `SplFault` Class](https://github.com/php-enspired/exceptable/wiki/API:-The-SplFault-Class)
+- [The `ExceptableFault` Class](https://github.com/php-enspired/exceptable/wiki/API:-The-ExceptableFault-Class)
+- [The `Handler` Class](https://github.com/php-enspired/exceptable/wiki/API:-The-Handler-Class)
 
 contributing or getting help
 ----------------------------

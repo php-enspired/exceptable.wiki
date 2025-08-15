@@ -1,22 +1,20 @@
 # Contents
 
-### 5.0 is Here!
+### 3.0 is Coming Soon!
 
-- [New in 5.0](https://github.com/php-enspired/exceptable/wiki/New-in-5.0)
+- [New in 3.0](https://github.com/php-enspired/exceptable/wiki/New-in-3.0)
 
 ### Usage
 
 - [Exceptables](https://github.com/php-enspired/exceptable/wiki/Usage:-Exceptables)
-- [Error enums](https://github.com/php-enspired/exceptable/wiki/Usage:-Error-enums)
-- [Spl Errors](https://github.com/php-enspired/exceptable/wiki/Usage:-SPL-Errors)
-- [Handlers](https://github.com/php-enspired/exceptable/wiki/Usage:-Handlers)
+- [Spl Exceptables](https://github.com/php-enspired/exceptable/wiki/Usage:-SPL-Exception-Classes)
+- [Handlers](https://github.com/php-enspired/exceptable/wiki/API:-The-Handler-Class)
 - [Making and Testing Exceptables for Your Own Project (coming soon!)](#)
 
 ### Api
 
 - [The `Exceptable` Interface](https://github.com/php-enspired/exceptable/wiki/API:-The-Exceptable-Interface)
-- [The `Error` Interface](https://github.com/php-enspired/exceptable/wiki/API:-The-Error-Interface)
-- [The `Handler` Class](https://github.com/php-enspired/exceptable/wiki/API:-The-Handler-Class)
+- [The `Handler` Class](https://github.com/php-enspired/exceptable/wiki/Usage:-Handlers)
 
 ### More
 
